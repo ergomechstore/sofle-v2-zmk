@@ -1,7 +1,7 @@
 layout: {zmk_keyboard: sofle}
 layers:
   default:
-  - '`'
+  - {t: '`', h: Sft+`}
   - '1'
   - '2'
   - '3'
@@ -13,55 +13,55 @@ layers:
   - '9'
   - '0'
   - DEL
-  - BSPC
-  - {t: Q, h: Sft+Q}
+  - {t: TAB, h: Sft+TAB}
   - {t: W, h: Sft+W}
-  - {t: E, h: Sft+E}
-  - {t: R, h: Sft+R}
-  - {t: T, h: Sft+T}
-  - {t: Y, h: Sft+Y}
-  - {t: U, h: Sft+U}
-  - {t: I, h: Sft+I}
-  - {t: O, h: Sft+O}
-  - {t: P, h: Sft+P}
-  - {t: \, h: Sft+\}
-  - LSHIFT
-  - {t: A, h: Sft+A}
-  - {t: S, h: Sft+S}
-  - {t: D, h: Sft+D}
   - {t: F, h: Sft+F}
-  - {t: G, h: Sft+G}
+  - {t: M, h: Sft+M}
+  - {t: P, h: Sft+P}
+  - {t: V, h: Sft+V}
+  - {t: /, h: Sft+/}
+  - {t: ., h: Sft+.}
+  - {t: Q, h: Sft+Q}
+  - {t: '"', h: Sft+"}
+  - {t: '''', h: Sft+'}
+  - {t: Z, h: Sft+Z}
+  - BSPC
+  - {t: R, h: Sft+R}
+  - {t: S, h: Sft+S}
+  - {t: N, h: Sft+N}
+  - {t: T, h: Sft+T}
+  - {t: B, h: Sft+B}
+  - {t: ',', h: 'Sft+,'}
+  - {t: A, h: Sft+A}
+  - {t: E, h: Sft+E}
+  - {t: I, h: Sft+I}
   - {t: H, h: Sft+H}
   - {t: J, h: Sft+J}
-  - {t: K, h: Sft+K}
-  - {t: L, h: Sft+L}
-  - {t: ;, h: Sft+;}
-  - RSHIFT
-  - LCTRL
-  - {t: Z, h: Sft+Z}
+  - LSHIFT
   - {t: X, h: Sft+X}
   - {t: C, h: Sft+C}
-  - {t: V, h: Sft+V}
-  - {t: B, h: Sft+B}
+  - {t: L, h: Sft+L}
+  - {t: D, h: Sft+D}
+  - {t: G, h: Sft+G}
   - LGUI
   - Gui+Sft+S
-  - {t: N, h: Sft+N}
-  - {t: M, h: Sft+M}
-  - {t: ',', h: 'Sft+,'}
-  - {t: ., h: Sft+.}
-  - {t: /, h: Sft+/}
-  - RCTRL
+  - {t: '-', h: Sft+-}
+  - {t: U, h: Sft+U}
+  - {t: O, h: Sft+O}
+  - {t: Y, h: Sft+Y}
+  - {t: K, h: Sft+K}
+  - RSHIFT
   - LCTRL
   - Ctl+F12
   - LALT
   - extend
   - SPACE
   - RET
-  - raise
+  - symbols
   - RALT
-  - {t: TAB, h: Sft+TAB}
   - ESC
-  lower:
+  - RCTRL
+  symbols:
   - {t: ▽, type: trans}
   - F1
   - F2
@@ -75,53 +75,53 @@ layers:
   - F10
   - F11
   - {t: ▽, type: trans}
-  - '1'
-  - '2'
-  - '3'
-  - '4'
-  - '5'
-  - '6'
-  - '7'
-  - '8'
-  - '9'
-  - '0'
+  - '`'
+  - '~'
+  - '#'
+  - '&'
+  - '|'
+  - ^
+  - '{'
+  - '}'
+  - '['
+  - ']'
   - F12
   - {t: ▽, type: trans}
   - '!'
-  - '@'
-  - '#'
+  - _
+  - ':'
+  - '='
   - $
-  - '%'
-  - ^
-  - '&'
-  - KP MULTIPLY
+  - '@'
   - (
   - )
-  - '|'
-  - {t: ▽, type: trans}
-  - '='
-  - '-'
-  - KP PLUS
-  - '{'
-  - '}'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '['
-  - ']'
+  - _
   - ;
-  - ':'
+  - PAGE UP
+  - {t: ▽, type: trans}
+  - '%'
+  - '?'
+  - '*'
+  - +
   - \
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  - /
+  - '-'
+  - <
+  - '>'
+  - '"'
+  - PG DN
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: UP, type: held}
+  - DOWN
+  - LEFT
+  - RIGHT
   raise:
   - BT CLR
   - {t: BT, h: '0'}
@@ -179,7 +179,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -240,7 +240,7 @@ layers:
   - ''
   - ''
   - ''
-  - {type: held}
+  - ''
   - ''
   - ''
   - ''
@@ -258,34 +258,34 @@ layers:
   - F10
   - F11
   - {t: ▽, type: trans}
-  - INS
-  - PSCRN
-  - CMENU
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - Ctl+F
-  - {t: TAB, h: Sft+TAB}
+  - Ctl+Sft+F
   - PG UP
   - HOME
   - UP
   - END
-  - '0'
+  - PG DN
   - F12
   - {t: ▽, type: trans}
-  - {t: LGUI, h: sticky}
-  - {t: LALT, h: sticky}
-  - {t: LSHFT, h: sticky}
-  - {t: LCTRL, h: sticky}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - '&caps_word'
-  - PG DN
+  - {t: ▽, type: trans}
   - LEFT
   - DOWN
   - RIGHT
-  - DEL
-  - BSPC
   - {t: ▽, type: trans}
-  - Ctl+Z
-  - Ctl+X
-  - Ctl+C
-  - Ctl+V
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - Ctl+S
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -305,3 +305,20 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+combos:
+- p: [38, 39]
+  k: Ctl+Z
+- p: [38, 40]
+  k: Ctl+X
+- p: [39, 40]
+  k: Ctl+C
+- p: [40, 41]
+  k: Ctl+V
+- p: [38, 41]
+  k: Ctl+A
+- p: [39, 41]
+  k: Ctl+`
+- p: [20, 21]
+  k: Q
+- p: [41, 42]
+  k: Ctl+A
