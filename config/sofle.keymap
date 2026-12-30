@@ -78,6 +78,16 @@
         };
     };
 
+    macros {
+        qu: qu {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_tap &kp Q &kp U>
+                ;
+        };
+    };
+
     combos {
       compatible = "zmk,combos";
 
@@ -121,9 +131,8 @@
       combo_qu {
           timeout-ms = <50>;
           key-positions = <20 21>;
-          bindings = <&kp Q &kp U>;
+          bindings = <&qu>;
       };
-
       
       combo_one_passwd {
           timeout-ms = <50>;
