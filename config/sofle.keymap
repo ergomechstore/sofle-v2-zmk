@@ -13,7 +13,7 @@
 #include <zmk-helpers/key-labels/sofle.h>
 
 #define BASE 0
-#define LOWER 1
+#define SYMBOLS 1
 #define RAISE 2
 #define ADJUST 3
 #define EXTEND 4
@@ -31,7 +31,7 @@
         compatible = "zmk,conditional-layers";
 
         adjust_layer {
-            if-layers = <LOWER RAISE>;
+            if-layers = <SYMBOLS EXTEND>;
             then-layer = <ADJUST>;
         };
     };
@@ -78,6 +78,60 @@
         };
     };
 
+    combos {
+      compatible = "zmk,combos";
+
+      combo_undo {
+          timeout-ms = <50>;
+          key-positions = <38 39>;
+          bindings = <&kp LC(Z)>;
+      };
+
+      combo_cut {
+          timeout-ms = <50>;
+          key-positions = <38 40>;
+          bindings = <&kp LC(X)>;
+      };
+
+      combo_copy {
+          timeout-ms = <50>;
+          key-positions = <39 40>;
+          bindings = <&kp LC(C)>;
+      };
+
+      combo_paste {
+          timeout-ms = <50>;
+          key-positions = <40 41>;
+          bindings = <&kp LC(V)>;
+      };
+
+      combo_select_all {
+          timeout-ms = <50>;
+          key-positions = <38 41>;
+          bindings = <&kp LC(A)>;
+      };
+
+      combo_ditto {
+          timeout-ms = <50>;
+          key-positions = <39 41>;
+          bindings = <&kp LC(GRAVE)>;
+      };
+
+      
+      combo_qu {
+          timeout-ms = <50>;
+          key-positions = <20 21>;
+          bindings = <&kp Q &kp U>;
+      };
+
+      
+      combo_one_passwd {
+          timeout-ms = <50>;
+          key-positions = <41 42>;
+          bindings = <&kp LC(A)>;
+      };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -86,15 +140,15 @@
 
             bindings = <
             //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ 
-                &kp GRAVE     &kp N1        &kp N2        &kp N3        &kp N4        &kp N5                                      &kp N6        &kp N7        &kp N8        &kp N9        &kp N0        &kp DEL 
+                AS(GRAVE)     &kp N1        &kp N2        &kp N3        &kp N4        &kp N5                                      &kp N6        &kp N7        &kp N8        &kp N9        &kp N0          &kp DEL 
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &kp BSPC       AS(Q)         AS(W)         AS(E)         AS(R)         AS(T)                                       AS(Y)          AS(U)         AS(I)         AS(O)         AS(P)         AS(BSLH)
+                AS(TAB)        AS(W)         AS(F)         AS(M)         AS(P)         AS(V)                                        AS(SLASH)     AS(PERIOD)    AS(Q)       AS(DQT)         AS(SQT)       AS(Z)
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &kp LSHIFT     AS(A)         AS(S)         AS(D)         AS(F)         AS(G)                                       AS(H)          AS(J)         AS(K)         AS(L)         AS(SEMI)      &kp RSHIFT
+                &kp BSPC       AS(R)          AS(S)         AS(N)         AS(T)         AS(B)                                        AS(COMMA)     AS(A)         AS(E)       AS(I)           AS(H)         AS(J)
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &kp LCTRL    AS(Z)         AS(X)         AS(C)         AS(V)         AS(B)         &kp LGUI         &kp LG(LS(S)) AS(N)         AS(M)         AS(COMMA)     AS(DOT)       AS(FSLH)        &kp RCTRL
+                &kp LSHIFT    AS(X)          AS(C)         AS(L)         AS(D)         AS(G)         &kp LGUI         &kp LG(LS(S)) AS(MINUS)     AS(U)         AS(O)       AS(Y)           AS(K)       &kp RSHIFT
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                                            &kp LCTRL     &kp LC(F12)    &kp LALT      &mo EXTEND    &kp SPACE        &kp RET       &mo RAISE     &kp RALT      AS(TAB)       &kp ESC
+                                            &kp LCTRL     &kp LC(F12)    &kp LALT      &mo EXTEND    &kp SPACE        &kp RET      &mo SYMBOLS    &kp RALT      &kp ESC        &kp RCTRL
             //                            ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯ ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
             >;
 
@@ -103,20 +157,20 @@
                 <&inc_dec_kp DOWN UP>;
         };
 
-        lower_layer {
-            label = "lower";
+        symbol_layer {
+            label = "symbols";
 
             bindings = <
             //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ 
                 &trans         &kp F1       &kp F2        &kp F3        &kp F4        &kp F5                                      &kp F6        &kp F7        &kp F8        &kp F9        &kp F10       &kp F11
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &trans         &kp N1       &kp N2        &kp N3        &kp N4        &kp N5                                      &kp N6        &kp N7        &kp N8        &kp N9        &kp N0        &kp F12
+                &trans         &kp GRAVE    &kp TILDE     &kp HASH      &kp AMPERSAND &kp PIPE                                    &kp CARET     &kp LBRC      &kp RBRC      &kp LBKT      &kp RBKT      &kp F12
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &trans         &kp EXCL     &kp AT        &kp HASH      &kp DLLR      &kp PRCNT                                   &kp CARET     &kp AMPS      &kp KP_MULTIPLY &kp LPAR    &kp RPAR      &kp PIPE
+                &trans         &kp EXCL     &kp UNDER     &kp COLON     &kp EQUAL     &kp DOLLAR                                  &kp AT_SIGN   &kp LPAR      &kp RPAR      &kp UNDER     &kp SEMI      &kp PAGE_UP
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &trans         &kp EQUAL    &kp MINUS     &kp KP_PLUS   &kp LBRC      &kp RBRC      &trans          &trans        &kp LBKT      &kp RBKT      &kp SEMI      &kp COLON     &kp BSLH      &trans
+                &trans         &kp PERCENT    &kp QMARK   &kp ASTRK     &kp PLUS       &kp BSLH      &trans          &trans       &kp SLASH     &kp MINUS     &kp LESS_THAN &kp GREATER_THAN &kp DQT    &kp PG_DN
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                                            &trans        &trans        &trans        &trans        &trans          &trans        &trans        &trans        &trans        &trans
+                                            &trans        &trans        &trans        &trans        &trans          &trans        &kp UP        &kp DOWN        &kp LEFT     &kp RIGHT
             //                            ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯ ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
             >;
 
@@ -175,11 +229,11 @@ dssd
             //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ 
                 &trans         &kp F1       &kp F2        &kp F3        &kp F4        &kp F5                                      &kp F6        &kp F7        &kp F8        &kp F9        &kp F10       &kp F11
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &trans        &kp INS       &kp PSCRN     &kp K_CMENU   &kp LC(F)     AS(TAB)                                     &kp PG_UP     &kp HOME      &kp UP        &kp END        &kp N0       &kp F12
+                &trans        &trans        &trans        &trans        &kp LC(F)     &kp LC(LS(F))                               &kp PG_UP     &kp HOME      &kp UP        &kp END       &kp PG_DN     &kp F12
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &trans        &sk LGUI      &sk LALT      &sk LSHFT     &sk LCTRL     &caps_word                                  &kp PG_DN     &kp LEFT      &kp DOWN      &kp RIGHT     &kp DEL       &kp BSPC
+                &trans        &trans        &trans        &trans        &trans        &caps_word                                  &trans        &kp LEFT      &kp DOWN      &kp RIGHT     &trans        &trans
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                &trans        &kp LC(Z)     &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp LC(S)     &trans           &trans       &kp LC(LS(LEFT)) &kp LC(LS(RIGHT)) &kp LS(HOME) &kp LS(END) &trans &trans
+                &trans        &trans        &trans        &trans        &trans        &kp LC(S)     &trans           &trans       &kp LC(LS(LEFT)) &kp LC(LS(RIGHT)) &kp LS(HOME) &kp LS(END) &trans    &trans
             //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
                                             &trans        &trans        &trans        &trans        &trans           &trans       &trans        &trans        &trans        &trans
             //                            ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯ ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
