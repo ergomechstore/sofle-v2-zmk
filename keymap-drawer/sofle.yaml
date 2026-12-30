@@ -1,17 +1,17 @@
 layout: {zmk_keyboard: sofle}
 layers:
   default:
-  - {t: '`', h: Sft+`}
-  - {t: '1', h: Sft+1}
-  - {t: '2', h: Sft+2}
-  - {t: '3', h: Sft+3}
-  - {t: '4', h: Sft+4}
-  - {t: '5', h: Sft+5}
-  - {t: '6', h: Sft+6}
-  - {t: '7', h: Sft+7}
-  - {t: '8', h: Sft+8}
-  - {t: '9', h: Sft+9}
-  - {t: '0', h: Sft+0}
+  - '`'
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
   - DEL
   - BSPC
   - {t: Q, h: Sft+Q}
